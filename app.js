@@ -112,6 +112,20 @@ function parseM3U(text) {
   return out;
 }
 
+/* ---------- carregar por texto (arquivo local ou URL) ---------- */
+function loadFromText(text, label) {
+  channels = parseM3U(text);
+  if (!channels.length) { toast("❌ Nenhum canal na lista."); return false; }
+  currentGroup = "__all__";
+  currentCountry = null;
+  favOnly = false;
+  els.searchInput.value = "";
+  els.avatar.textContent = (label || "TV").replace(/^[^\w]+(?=\w)/, "").trim().charAt(0).toUpperCase() || "TV";
+  renderAll();
+  toast(`✅ ${channels.length} canais carregados — ${label || "lista"}`);
+  return true;
+}
+
 /* ---------- carregar lista (com fallback de proxy CORS) ---------- */
 async function fetchPlaylistText(url) {
   const res = await fetch(url, { cache: "no-store" });
@@ -144,15 +158,9 @@ async function loadPlaylist(url, label) {
   }
   channels = parseM3U(text);
   if (!channels.length) { toast("❌ Nenhum canal na lista."); return; }
-    currentGroup = "__all__";
-    currentCountry = null;
-    favOnly = false;
-    els.searchInput.value = "";
-    els.avatar.textContent = (label || "TV").replace(/^[^\w]+(?=\w)/, "").trim().charAt(0).toUpperCase() || "TV";
-    // lembra da última lista usada para restaurar ao reabrir o app
-    localStorage.setItem("iptv_last", JSON.stringify({ url, label: label || "lista" }));
-    renderAll();
-    toast(`✅ ${channels.length} canais carregados — ${label || "lista"}`);
+  // lembra da última lista usada para restaurar ao reabrir o app (só para URLs)
+  localStorage.setItem("iptv_last", JSON.stringify({ url, label: label || "lista" }));
+  loadFromText(text, label);
 }
 
 function renderAll() {
@@ -469,19 +477,26 @@ function flag(code) {
 }
 
 /* ---------- listas salvas com nome ---------- */
+const saveKey = (s) => s.url || ("file:" + s.name);
+
 function getSaved() {
   try { return JSON.parse(localStorage.getItem("iptv_saved") || "[]"); } catch { return []; }
 }
 
-function saveNamed(name, url) {
-  const arr = getSaved().filter((s) => s.url !== url);
-  arr.unshift({ name: name || "Minha lista", url });
-  localStorage.setItem("iptv_saved", JSON.stringify(arr.slice(0, 30)));
-  renderSaved();
+function saveEntry(name, url, text) {
+  const key = url || ("file:" + name);
+  const arr = getSaved().filter((s) => saveKey(s) !== key);
+  arr.unshift(url ? { name: name || "Minha lista", url } : { name: name || "Minha lista", text });
+  try {
+    localStorage.setItem("iptv_saved", JSON.stringify(arr.slice(0, 30)));
+    renderSaved();
+  } catch {
+    toast("❌ Armazenamento do aparelho cheio — a lista é grande demais para salvar.");
+  }
 }
 
-function removeSaved(url) {
-  localStorage.setItem("iptv_saved", JSON.stringify(getSaved().filter((s) => s.url !== url)));
+function removeSaved(key) {
+  localStorage.setItem("iptv_saved", JSON.stringify(getSaved().filter((s) => saveKey(s) !== key)));
   renderSaved();
 }
 
@@ -491,7 +506,7 @@ function renderSaved() {
   const box = $("savedList");
   box.innerHTML = "";
   if (!arr.length) {
-    box.innerHTML = `<div class="favEmpty">Nenhuma lista salva ainda. Cole uma URL acima, dê um nome e toque em "💾 Carregar e salvar".</div>`;
+    box.innerHTML = `<div class="favEmpty">Nenhuma lista salva ainda. Use "💾 Carregar e salvar" ou o botão de arquivo acima.</div>`;
     return;
   }
   for (const s of arr) {
@@ -506,17 +521,21 @@ function renderSaved() {
     nm.textContent = s.name;
     const ur = document.createElement("div");
     ur.className = "savedUrl";
-    ur.textContent = s.url;
+    ur.textContent = s.url || "arquivo salvo no aparelho";
     body.append(nm, ur);
 
     const del = document.createElement("button");
     del.className = "savedDel";
     del.textContent = "🗑";
     del.title = "Excluir lista";
-    del.onclick = (e) => { e.stopPropagation(); removeSaved(s.url); };
+    del.onclick = (e) => { e.stopPropagation(); removeSaved(saveKey(s)); };
 
     row.append(body, del);
-    row.onclick = () => { loadPlaylist(s.url, s.name); switchTab("home"); };
+    row.onclick = () => {
+      if (s.url) loadPlaylist(s.url, s.name);
+      else loadFromText(s.text, s.name);
+      switchTab("home");
+    };
     box.appendChild(row);
   }
 }
@@ -633,10 +652,31 @@ $("loadBtnSave").onclick = () => {
   const url = els.urlInputLists.value.trim();
   if (!url) { toast("Cole primeiro a URL da lista (.m3u) 😉"); return; }
   const name = $("listName").value.trim() || "Minha lista";
-  saveNamed(name, url);
+  saveEntry(name, url);
   $("listName").value = "";
   loadPlaylist(url, name);
   switchTab("home");
+};
+
+/* arquivo local (.m3u do PC ou do celular) */
+$("fileBtn").onclick = () => $("fileInput").click();
+$("fileInput").onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const label = $("listName").value.trim() || file.name.replace(/\.(m3u8?|txt)$/i, "");
+    if (!loadFromText(text, label)) { e.target.value = ""; return; }
+    // salva no aparelho se couber (até ~1 MB por lista)
+    if (text.length < 900000) {
+      saveEntry(label, null, text);
+      toast(`✅ Carregada e salva como "${label}"`);
+    }
+    switchTab("home");
+  } catch {
+    toast("❌ Não foi possível ler o arquivo.");
+  }
+  e.target.value = "";
 };
 
 document.querySelectorAll(".whenChip").forEach((b) => {

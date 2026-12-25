@@ -405,6 +405,62 @@ body {
 }
 .bigBtn:active { transform: scale(.98); }
 
+.btnRow { display: flex; gap: 10px; margin-top: 10px; }
+.bigBtn.half { flex: 1; padding: 13px; }
+.bigBtn.half.alt {
+  background: var(--coralSoft);
+  color: var(--coral);
+  box-shadow: none;
+  border: 1px solid transparent;
+}
+.bigBtn.half.alt:hover { border-color: var(--coral); }
+
+.inInline {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 13px;
+  outline: none;
+}
+.inInline:focus { border-color: var(--coral); }
+.inInline::placeholder { color: var(--muted); }
+
+.savedRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.savedRow:hover { border-color: var(--coral); }
+.savedBody { flex: 1; min-width: 0; }
+.savedName { font-weight: 700; font-size: 13px; }
+.savedUrl {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.savedDel {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px 6px;
+  flex-shrink: 0;
+}
+.savedDel:hover { color: var(--coral); }
+
 /* =================== painel lateral =================== */
 .side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPTV Player</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f2664a">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<script>
+  if ("serviceWorker" in navigator) {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+</script>
+
+<div class="app">
+
+  <!-- ===== barra superior ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8 21l4-3 4 3"/></svg>
+      </span>
+      <span class="brandName"><b>iptv</b>plan</span>
+    </div>
+
+    <nav class="pills">
+      <button class="pill active" data-tab="home">
+        <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg> Canais
+      </button>
+      <button class="pill" data-tab="player">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg> Assistir
+      </button>
+      <button class="pill" id="favNav">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.6 8.4 2.6 5 6 5c2 0 3.4 1 4 2.2h4C14.6 6 16 5 18 5c3.4 0 5.4 3.4 4 6.7C19.5 16.3 12 21 12 21z" transform="scale(.9) translate(1.3,1)"/></svg> Favoritos
+      </button>
+      <button class="pill" data-tab="lists">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Listas
+      </button>
+    </nav>
+
+    <div class="searchRow">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="searchInput" type="search" placeholder="Buscar canal…" autocomplete="off">
+    </div>
+
+    <div class="avatar" id="avatar" title="Lista atual">TV</div>
+  </header>
+
+  <!-- ===== conteúdo ===== -->
+  <main class="layout">
+
+    <section class="content">
+
+      <!-- ABA: CANAIS (home) -->
+      <div class="tab" id="tab-home">
+        <div class="heroCard" id="heroCard" title="Assistir em destaque">
+          <div class="heroArt" id="heroArt"><span>▶</span></div>
+          <div class="heroBadges">
+            <span class="pillBadge light" id="heroCount">carregando…</span>
+          </div>
+          <div class="heroCardInfo">
+            <div class="heroCardTop">
+              <div>
+                <div class="heroName" id="heroName">Canal em destaque</div>
+                <div class="heroMeta" id="heroMeta">—</div>
+              </div>
+              <button class="roundBtn" id="heroPlay" title="Assistir">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+            <div class="miniMap" id="miniCard">
+              <span class="miniLogo" id="miniLogo">▶</span>
+              <span class="miniTxt" id="miniTxt">toque para abrir o player</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="listHead">
+          <h2 class="secTitle" id="gridTitle"><b>Todos</b> os canais</h2>
+          <div class="headActions">
+            <div id="chips" class="chips"></div>
+            <button class="iconBtn" id="filterBtn" title="Filtrar por categoria">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16l-6.5 8v5.5L10.5 20v-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="channelGrid" class="channelList"></div>
+        <div class="gridFoot" id="countInfo"></div>
+      </div>
+
+      <!-- ABA: PLAYER -->
+      <div class="tab" id="tab-player" hidden>
+        <button class="backBtn" id="backBtn" title="Voltar para os canais">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> Voltar
+        </button>
+        <div class="playerBox">
+          <video id="video" controls autoplay playsinline></video>
+          <div class="nowInfo"><span class="dot"></span><span id="nowName"></span></div>
+        </div>
+        <p class="hint">Canais públicos às vezes saem do ar — se não abrir, volte e tente outro.</p>
+      </div>
+
+      <!-- ABA: LISTAS -->
+      <div class="tab" id="tab-lists" hidden>
+        <h2 class="secTitle"><b>Minhas</b> listas</h2>
+        <div class="card">
+          <label class="lbl">Lista pronta (iptv-org — canais abertos)</label>
+          <select id="playlistSelect">
+            <optgroup label="⭐ Verificadas">
+              <option value="tvpublica">TV Pública BR (EBC, Câmara, Senado…)</option>
+              <option value="abertos" selected>Abertos BR (comunitários)</option>
+              <option value="m3ucl_br">M3U.CL Brasil</option>
+              <option value="tc_arg">Telechancho Argentina</option>
+            </optgroup>
+            <optgroup label="🌎 M3U.CL — América Latina">
+              <option value="m3ucl_ar">M3U.CL Argentina</option>
+              <option value="m3ucl_bo">M3U.CL Bolivia</option>
+              <option value="m3ucl_cl">M3U.CL Chile</option>
+              <option value="m3ucl_co">M3U.CL Colombia</option>
+              <option value="m3ucl_ec">M3U.CL Ecuador</option>
+              <option value="m3ucl_mx">M3U.CL México</option>
+              <option value="m3ucl_py">M3U.CL Paraguay</option>
+              <option value="m3ucl_pe">M3U.CL Perú</option>
+              <option value="m3ucl_do">M3U.CL Rep. Dominicana</option>
+              <option value="m3ucl_ve">M3U.CL Venezuela</option>
+              <option value="m3ucl_mus">M3U.CL Música</option>
+              <option value="m3ucl_rel">M3U.CL Religiosos</option>
+            </optgroup>
+            <optgroup label="🇪🇸 España">
+              <option value="tdt_tv">TDTChannels TV</option>
+              <option value="tdt_radio">TDTChannels Radio</option>
+              <option value="spa">IPTV-ORG Español</option>
+            </optgroup>
+            <optgroup label="📺 iptv-org (internacional)">
+              <option value="br">Brasil</option>
+              <option value="pt">Portugal</option>
+              <option value="por">Português (todos)</option>
+              <option value="news">Notícias</option>
+              <option value="kids">Infantil</option>
+              <option value="documentary">Documentários</option>
+              <option value="sports">Esportes</option>
+              <option value="movies">Filmes</option>
+              <option value="all">Mundo (lista completa)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="card">
+          <label class="lbl">Ou cole sua própria URL .m3u</label>
+          <input id="urlInputLists" type="url" placeholder="https://…/lista.m3u" spellcheck="false">
+        </div>
+        <button id="loadBtnLists" class="bigBtn">Carregar lista</button>
+      </div>
+
+    </section>
+
+    <!-- ===== painel lateral ===== -->
+    <aside class="side">
+
+      <div class="greetCard">
+        <div class="leaf leafL">🌿</div>
+        <div class="leaf leafR">🌿</div>
+        <h2 id="greetTitle">Tenha um bom dia,</h2>
+        <h2 class="greetSecond">aproveite! <span>👋</span></h2>
+        <p class="greetSub">Assista a canais abertos do mundo inteiro, legalmente e de graça.</p>
+
+        <div class="wantRow">
+          <input id="urlInput" type="url" placeholder="cole aqui uma URL .m3u…" spellcheck="false">
+          <button class="roundBtn" id="loadBtn" title="Carregar lista">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+
+        <div class="whenChips" id="presetChips">
+          <button class="whenChip active" data-list="abertos">Abertos BR</button>
+          <button class="whenChip" data-list="tvpublica">TV Pública</button>
+          <button class="whenChip" data-list="br">Brasil</button>
+          <button class="whenChip" data-list="tc_arg">Argentina</button>
+          <button class="whenChip" data-list="por">Português</button>
+          <button class="whenChip" data-list="news">Notícias</button>
+          <button class="whenChip" data-list="sports">Esportes</button>
+          <button class="whenChip" data-list="all">Mundo</button>
+        </div>
+      </div>
+
+      <div class="sidePanel">
+        <div class="sideHead"><h3><b>Tocando</b> agora</h3></div>
+        <div class="nowMain" id="nowMain">
+          <div class="nowLogo" id="nowLogo">▶</div>
+          <div class="nowBody">
+            <div class="nowTitle" id="nowTitle">Nada tocando ainda</div>
+            <div class="nowCat" id="nowCat">escolha um canal</div>
+          </div>
+          <button class="favMini" id="nowFav" title="Favoritar">☆</button>
+        </div>
+
+        <div class="sideHead favHead"><h3><b>Favoritos</b></h3><span class="countPill" id="favCount">0</span></div>
+        <div id="favList" class="favList"></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- toast -->
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- menu de filtro (bottom sheet) -->
+  <div class="overlay" id="filterOverlay" hidden>
+    <div class="sheet">
+      <div class="sheetHandle"></div>
+      <div class="sheetHead">
+        <h3><b>Filtrar</b> por categoria</h3>
+        <button id="filterClose" title="Fechar">✕</button>
+      </div>
+      <div class="sheetSearch">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="filterSearch" type="search" placeholder="Buscar categoria…" autocomplete="off">
+      </div>
+      <div id="filterList" class="filterList"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

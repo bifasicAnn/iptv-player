@@ -13,20 +13,20 @@ const PLAYLISTS = {
   movies:      "https://iptv-org.github.io/iptv/categories/movies.m3u",
   all:         "https://iptv-org.github.io/iptv/index.m3u",
   tc_arg:      "https://telechancho.github.io/telechancho-iptv/telechancho-infinity.m3u",
-  m3ucl_ar:    "https://www.m3u.cl/lista/AR.m3u",
-  m3ucl_bo:    "https://www.m3u.cl/lista/BO.m3u",
-  m3ucl_br:    "https://www.m3u.cl/lista/BR.m3u",
-  m3ucl_cl:    "https://www.m3u.cl/lista/CL.m3u",
-  m3ucl_co:    "https://www.m3u.cl/lista/CO.m3u",
-  m3ucl_ec:    "https://www.m3u.cl/lista/EC.m3u",
-  m3ucl_es:    "https://www.m3u.cl/lista/ES.m3u",
-  m3ucl_mx:    "https://www.m3u.cl/lista/MX.m3u",
-  m3ucl_py:    "https://www.m3u.cl/lista/PY.m3u",
-  m3ucl_pe:    "https://www.m3u.cl/lista/PE.m3u",
-  m3ucl_do:    "https://www.m3u.cl/lista/DO.m3u",
-  m3ucl_ve:    "https://www.m3u.cl/lista/VE.m3u",
-  m3ucl_mus:   "https://www.m3u.cl/lista/musica.m3u",
-  m3ucl_rel:   "https://www.m3u.cl/lista/religiosos.m3u",
+  m3ucl_ar:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/ar.m3u",
+  m3ucl_bo:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/bo.m3u",
+  m3ucl_br:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/br.m3u",
+  m3ucl_cl:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/cl.m3u",
+  m3ucl_co:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/co.m3u",
+  m3ucl_ec:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/ec.m3u",
+  m3ucl_es:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/es.m3u",
+  m3ucl_mx:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/mx.m3u",
+  m3ucl_py:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/py.m3u",
+  m3ucl_pe:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/pe.m3u",
+  m3ucl_do:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/do.m3u",
+  m3ucl_ve:    "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/ve.m3u",
+  m3ucl_mus:   "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/musica.m3u",
+  m3ucl_rel:   "https://raw.githubusercontent.com/bifasicAnn/iptv-player/main/lists/religiosos.m3u",
   spa:         "https://iptv-org.github.io/iptv/languages/spa.m3u",
   tdt_tv:      "https://www.tdtchannels.com/lists/tv.m3u8",
   tdt_radio:   "https://www.tdtchannels.com/lists/radio.m3u8",
@@ -112,18 +112,38 @@ function parseM3U(text) {
   return out;
 }
 
-/* ---------- carregar lista ---------- */
+/* ---------- carregar lista (com fallback de proxy CORS) ---------- */
+async function fetchPlaylistText(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const text = await res.text();
+  if (!text.includes("#EXTINF")) throw new Error("Arquivo não parece uma lista M3U.");
+  return text;
+}
+
 async function loadPlaylist(url, label) {
   channels = [];
   renderAll();
   toast("⏳ Carregando lista…");
+  let text = null;
   try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const text = await res.text();
-    if (!text.includes("#EXTINF")) throw new Error("Arquivo não parece uma lista M3U.");
-    channels = parseM3U(text);
-    if (!channels.length) throw new Error("Nenhum canal na lista.");
+    text = await fetchPlaylistText(url);
+  } catch (err) {
+    // fallback: proxy CORS para fontes que bloqueiam o navegador (ex.: m3u.cl)
+    try {
+      text = await fetchPlaylistText("https://api.allorigins.win/raw?url=" + encodeURIComponent(url));
+      toast("⚠️ Lista carregada via proxy (a fonte bloqueia acesso direto).");
+    } catch (err2) {
+      toast(`❌ Erro: ${err.message}. Se for problema de rede ou CORS, tente outra lista.`);
+      return;
+    }
+  }
+  if (!text.includes("#EXTINF")) {
+    toast("❌ Nenhum canal na lista.");
+    return;
+  }
+  channels = parseM3U(text);
+  if (!channels.length) { toast("❌ Nenhum canal na lista."); return; }
     currentGroup = "__all__";
     currentCountry = null;
     favOnly = false;
@@ -133,9 +153,6 @@ async function loadPlaylist(url, label) {
     localStorage.setItem("iptv_last", JSON.stringify({ url, label: label || "lista" }));
     renderAll();
     toast(`✅ ${channels.length} canais carregados — ${label || "lista"}`);
-  } catch (err) {
-    toast(`❌ Erro: ${err.message}. Se for problema de rede, tente outra lista.`);
-  }
 }
 
 function renderAll() {
@@ -451,6 +468,59 @@ function flag(code) {
     : "🏳️";
 }
 
+/* ---------- listas salvas com nome ---------- */
+function getSaved() {
+  try { return JSON.parse(localStorage.getItem("iptv_saved") || "[]"); } catch { return []; }
+}
+
+function saveNamed(name, url) {
+  const arr = getSaved().filter((s) => s.url !== url);
+  arr.unshift({ name: name || "Minha lista", url });
+  localStorage.setItem("iptv_saved", JSON.stringify(arr.slice(0, 30)));
+  renderSaved();
+}
+
+function removeSaved(url) {
+  localStorage.setItem("iptv_saved", JSON.stringify(getSaved().filter((s) => s.url !== url)));
+  renderSaved();
+}
+
+function renderSaved() {
+  const arr = getSaved();
+  $("savedCount").textContent = arr.length;
+  const box = $("savedList");
+  box.innerHTML = "";
+  if (!arr.length) {
+    box.innerHTML = `<div class="favEmpty">Nenhuma lista salva ainda. Cole uma URL acima, dê um nome e toque em "💾 Carregar e salvar".</div>`;
+    return;
+  }
+  for (const s of arr) {
+    const row = document.createElement("div");
+    row.className = "savedRow";
+    row.title = "Carregar " + s.name;
+
+    const body = document.createElement("div");
+    body.className = "savedBody";
+    const nm = document.createElement("div");
+    nm.className = "savedName";
+    nm.textContent = s.name;
+    const ur = document.createElement("div");
+    ur.className = "savedUrl";
+    ur.textContent = s.url;
+    body.append(nm, ur);
+
+    const del = document.createElement("button");
+    del.className = "savedDel";
+    del.textContent = "🗑";
+    del.title = "Excluir lista";
+    del.onclick = (e) => { e.stopPropagation(); removeSaved(s.url); };
+
+    row.append(body, del);
+    row.onclick = () => { loadPlaylist(s.url, s.name); switchTab("home"); };
+    box.appendChild(row);
+  }
+}
+
 /* ---------- menu de filtro ---------- */
 function openFilter() {
   els.filterSearch.value = "";
@@ -559,6 +629,16 @@ els.loadBtnLists.onclick = () => {
   }
 };
 
+$("loadBtnSave").onclick = () => {
+  const url = els.urlInputLists.value.trim();
+  if (!url) { toast("Cole primeiro a URL da lista (.m3u) 😉"); return; }
+  const name = $("listName").value.trim() || "Minha lista";
+  saveNamed(name, url);
+  $("listName").value = "";
+  loadPlaylist(url, name);
+  switchTab("home");
+};
+
 document.querySelectorAll(".whenChip").forEach((b) => {
   b.addEventListener("click", () => {
     document.querySelectorAll(".whenChip").forEach((x) => x.classList.remove("active"));
@@ -592,6 +672,7 @@ els.video.addEventListener("playing", () => { els.toast.hidden = true; });
 
 /* ---------- start ---------- */
 switchTab("home");
+renderSaved();
 let lastList = null;
 try { lastList = JSON.parse(localStorage.getItem("iptv_last") || "null"); } catch {}
 if (lastList && lastList.url) {

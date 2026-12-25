@@ -3,7 +3,7 @@
    - listas M3U: rede primeiro, cache como reserva (funciona offline)
    - streams de vídeo (.m3u8): sempre rede direta, nunca cache */
 
-const CACHE = "iptv-player-v2";
+const CACHE = "iptv-player-v3";
 const SHELL = [
   "./",
   "./index.html",

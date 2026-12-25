@@ -1,0 +1,14 @@
+#EXTM3U 
+#EXTINF:-1 tvg-id="156" tvg-name="Rewind" tvg-logo="https://cdn.m3u.cl/logo/156_Rewind.png", Rewind ✪ | CL
+https://www.rewindmusic.cl/senal/m3u/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1194" tvg-name="Bolivision" tvg-logo="https://cdn.m3u.cl/logo/1194_Bolivision.png", Bolivision | BO
+https://alba-bo-bolivision-bolivision.stream.mediatiquestream.com/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1535" tvg-name="Gogo Play Bolivia HD" tvg-logo="https://cdn.m3u.cl/logo/1535_Gogo_Play_Bolivia_HD.png", Gogo Play Bolivia HD | BO
+https://glb.bozztv.com/glb/ssh101/gogoplay/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="90" tvg-name="PAT" tvg-logo="https://cdn.m3u.cl/logo/90_PAT.png", PAT | BO
+https://w8.redpat.tv:8000/play/110/28876567.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="92" tvg-name="Red AD Venir Internacional" tvg-logo="https://cdn.m3u.cl/logo/92_Red_AD_Venir_Internacional.png", Red AD Venir Internacional | BO
+https://streamer1.streamhost.org/salive/GMIredadvenirh/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="846" tvg-name="XTO TV" tvg-logo="https://cdn.m3u.cl/logo/846_XTO_TV.png", XTO TV | BO
+https://614013e273786.streamlock.net:443/XtoTv/XtoTv/playlist.m3u8?PlaylistM3UCL
+https://614013e273786.streamlock.net:443/XtoTv/XtoTv/playlist.m3u8?PlaylistM3UCL

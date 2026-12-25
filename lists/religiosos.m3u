@@ -1,0 +1,185 @@
+#EXTM3U 
+#EXTINF:-1 tvg-id="156" tvg-name="Rewind" tvg-logo="https://cdn.m3u.cl/logo/156_Rewind.png", Rewind ✪ | CL
+https://www.rewindmusic.cl/senal/m3u/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="161" tvg-name="Vida TV" tvg-logo="https://cdn.m3u.cl/logo/161_Vida_TV.png", Vida TV ✪ | CL
+https://player.netv.cl/vidatv/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="950" tvg-name="MCRT Cristiana" tvg-logo="https://cdn.m3u.cl/logo/950_MCRT_Cristiana.png", MCRT Cristiana | CA
+https://stmv.negotv.com/religion2021/religion2021/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="690" tvg-name="JN19" tvg-logo="https://cdn.m3u.cl/logo/690_JN19.png", JN19 | PE
+https://servilive.com:3028/live/jntv19live.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="995" tvg-name="Vida Nueva TV" tvg-logo="https://cdn.m3u.cl/logo/995_Vida_Nueva_TV.png", Vida Nueva TV | CL
+https://stmv7.voxtvhd.com.br/vidanueva/vidanueva/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1638" tvg-name="ADA TV" tvg-logo="https://cdn.m3u.cl/logo/1638_ADA_TV.png", ADA TV | CL
+https://v4.tustreaming.cl/adatvchile/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="865" tvg-name="Alcance TV" tvg-logo="https://cdn.m3u.cl/logo/865_Alcance_TV.png", Alcance TV | MX
+https://5bf8041cb3fed.streamlock.net:443/AlcanceTV/AlcanceTV/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1711" tvg-name="Alegria Cristiana" tvg-logo="https://cdn.m3u.cl/logo/1711_Alegria_Cristiana.png", Alegria Cristiana | CL
+https://vdochile.com:3182/hybrid/play.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="189" tvg-name="Aleluya TV" tvg-logo="https://cdn.m3u.cl/logo/189_Aleluya_TV.png", Aleluya TV | US
+https://tv.aleluya.cloud/web720/live/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="864" tvg-name="Alerta TV" tvg-logo="https://cdn.m3u.cl/logo/864_Alerta_TV.png", Alerta TV | US
+https://5b3050bb1b2d8.streamlock.net:443/alertatv/alertatv/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="176" tvg-name="Asomavision" tvg-logo="https://cdn.m3u.cl/logo/176_Asomavision.png", Asomavision | EC
+https://asomatv.duckdns.org/livestream/stream.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="825" tvg-name="Avivame TV" tvg-logo="https://cdn.m3u.cl/logo/825_Avivame_TV.jpg", Avivame TV | US
+http://wow.adonainy.com:1935/vod/mp4:OCT23_AVIVAME_INTRO.mp4/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1078" tvg-name="Canal 6 - Viento Recio Internacional" tvg-logo="https://cdn.m3u.cl/logo/1078_Canal_6___Viento_Recio_Internacional.png", Canal 6 - Viento Recio Internacional | AR
+https://tuvideoonline.com.ar:3184/live/ideasdelcielo2live.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="158" tvg-name="Canal Dios Te Ve" tvg-logo="https://cdn.m3u.cl/logo/158_Canal_Dios_Te_Ve.jpg", Canal Dios Te Ve | HN
+https://emisoras.hn:8081/diostevetv/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="159" tvg-name="Canal ISB" tvg-logo="https://cdn.m3u.cl/logo/159_Canal_ISB.png", Canal ISB | CL
+https://unlimited1-cl-isp.dps.live/isb/isb.smil/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="185" tvg-name="CCI Channel" tvg-logo="https://cdn.m3u.cl/logo/185_CCI_Channel.png", CCI Channel | HN
+https://5d597bfcee285.streamlock.net/cci/cci/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="861" tvg-name="Cielo TV Cristiana" tvg-logo="https://cdn.m3u.cl/logo/861_Cielo_TV_Cristiana.png", Cielo TV Cristiana | DO
+https://5e149b9159444.streamlock.net/cielotv/smil:cielotv.smil/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="851" tvg-name="Conectados Con Dios TV" tvg-logo="https://cdn.m3u.cl/logo/851_Conectados_Con_Dios_TV.png", Conectados Con Dios TV | GT
+http://51.161.12.229:1935/AntiguaSports/myStream/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="196" tvg-name="Cristiana TV" tvg-logo="https://cdn.m3u.cl/logo/196_Cristiana_TV.png", Cristiana TV | ES
+https://cristianos2.todostreaming.es/live/malaga-livestream.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="822" tvg-name="Cristo Libera" tvg-logo="https://cdn.m3u.cl/logo/822_Cristo_Libera.jpg", Cristo Libera | US
+https://583ed2f226ac2.streamlock.net:443/1708/stream/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1756" tvg-name="Cristo Razon De Vivir" tvg-logo="https://cdn.m3u.cl/logo/1756_Cristo_Razon_De_Vivir.png", Cristo Razon De Vivir | CL
+https://tv.arkeo.cl:19360/8058/8058.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="874" tvg-name="Cristovision" tvg-logo="https://cdn.m3u.cl/logo/874_Cristovision.jpg", Cristovision | CO
+https://liveingesta118.cdnmedia.tv/cristovisiontvlive/smil:rtmp01.smil/playlist.m3u8?DVR&PlaylistM3UCL
+#EXTINF:-1 tvg-id="160" tvg-name="Dios Te Ve Kids" tvg-logo="https://cdn.m3u.cl/logo/160_Dios_Te_Ve_Kids.png", Dios Te Ve Kids | HN
+https://emisoras.hn:8081/diostevekids/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="852" tvg-name="Ebenezer TV" tvg-logo="https://cdn.m3u.cl/logo/bg_logo_m3u.png", Ebenezer TV | HN
+https://5b50404ec5e4c.streamlock.net/ebenezertv2/smil:ebenezertv2.smil/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="179" tvg-name="El Viviente TV" tvg-logo="https://cdn.m3u.cl/logo/179_El_Viviente_TV.png", El Viviente TV | US
+https://cloudflare.streamgato.us:3006/live/elvivientetvlive.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1555" tvg-name="Emanuel7 TV" tvg-logo="https://cdn.m3u.cl/logo/1555_Emanuel7_TV.png", Emanuel7 TV | PE
+https://stv1.voxbr.com.br/emanuel7tv/emanuel7tv/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1411" tvg-name="Enlace" tvg-logo="https://cdn.m3u.cl/logo/1411_Enlace.png", Enlace | US
+https://11554-1.b.cdn13.com/EnlaceTV/smil:enlace-hd.smil/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1412" tvg-name="Enlace BPB" tvg-logo="https://cdn.m3u.cl/logo/1412_Enlace_BPB.png", Enlace BPB | CL
+https://v1.tustreaming.cl/enlacebpbtv/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="173" tvg-name="Escuchame Radio" tvg-logo="https://cdn.m3u.cl/logo/173_Escuchame_Radio.png", Escuchame Radio | CL
+https://Stmv1.transmissaodigital.com/pedro9800/pedro9800/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="872" tvg-name="ESNE" tvg-logo="https://cdn.m3u.cl/logo/872_ESNE.jpg", ESNE | US
+https://zypelive-lh.akamaihd.net/i/default_1@44045/master.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="873" tvg-name="EWTN" tvg-logo="https://cdn.m3u.cl/logo/873_EWTN.jpg", EWTN | US
+https://cdn3.wowza.com/1/SmVrQmZCUXZhVDgz/b3J3MFJv/hls/live/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="162" tvg-name="Extrema TV" tvg-logo="https://cdn.m3u.cl/logo/162_Extrema_TV.png", Extrema TV | CR
+https://livestreamcdn.net:444/ExtremaTV/ExtremaTV/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="824" tvg-name="Faro de Santidad TV" tvg-logo="https://cdn.m3u.cl/logo/824_Faro_de_Santidad_TV.jpg", Faro de Santidad TV | PR
+https://5dbcd1053301e.streamlock.net:4443/farotv/farotv/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1480" tvg-name="Fortaleza Radio" tvg-logo="https://cdn.m3u.cl/logo/1480_Fortaleza_Radio.png", Fortaleza Radio | CL
+https://live.tvcontrolcp.com:1936/fortalezatv/fortalezatv/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1479" tvg-name="Fortaleza TV" tvg-logo="https://cdn.m3u.cl/logo/1479_Fortaleza_TV.png", Fortaleza TV | CL
+https://multimedia.fortalezatv.cl/video/video.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="540" tvg-name="Gospel Movies Television" tvg-logo="https://cdn.m3u.cl/logo/540_Gospel_Movies_Television.jpg", Gospel Movies Television | BR
+https://stmv1.srvif.com/gospelf/gospelf/playlist-480p.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="163" tvg-name="Gracia TV" tvg-logo="https://cdn.m3u.cl/logo/163_Gracia_TV.png", Gracia TV | CL
+https://v4.tustreaming.cl/graciatv/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1806" tvg-name="Horeb Television" tvg-logo="https://cdn.m3u.cl/logo/1806_Horeb_Television.png", Horeb Television | CL
+https://multistream.comunikados.cl/live/horebtv/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1462" tvg-name="Inminente TV" tvg-logo="https://cdn.m3u.cl/logo/1462_Inminente_TV.png", Inminente TV | AR
+https://tuvideoonline.com.ar:3673/live/ideasdelcielolive.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1399" tvg-name="IPNA Medio" tvg-logo="https://cdn.m3u.cl/logo/1399_IPNA_Medio.png", IPNA Medio | CL
+https://paneltv.stream:19360/ipnamedios/ipnamedios.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="840" tvg-name="JBN Internacional" tvg-logo="https://cdn.m3u.cl/logo/840_JBN_Internacional.jpg", JBN Internacional | HN
+https://emisoras.hn:8081/jbn/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="177" tvg-name="Jehova TV" tvg-logo="https://cdn.m3u.cl/logo/177_Jehova_TV.png", Jehova TV | HN
+https://video.misistemareseller.com:443/jehovatelevision/jehovatelevision/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="182" tvg-name="Jesus TV" tvg-logo="https://cdn.m3u.cl/logo/182_Jesus_TV.png", Jesus TV | DO
+https://cloudflare.streamgato.us:3037/live/jesustvlive.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="853" tvg-name="La Fe Mueve Montanas" tvg-logo="https://cdn.m3u.cl/logo/853_La_Fe_Mueve_Montanas.png", La Fe Mueve Montanas | DO
+https://inliveserver.com:1936/10020/10020/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="192" tvg-name="Luz Naciente TV" tvg-logo="https://cdn.m3u.cl/logo/192_Luz_Naciente_TV.png", Luz Naciente TV | CR
+https://streeming.protoscr.com:3858/live/streeminglive.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="186" tvg-name="Mana del Cielo TV" tvg-logo="https://cdn.m3u.cl/logo/186_Mana_del_Cielo_TV.png", Mana del Cielo TV | US
+http://cvip.smhcdn.com/10671-live/manatvdelcielo/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="866" tvg-name="Manantial de Adoración TV" tvg-logo="https://cdn.m3u.cl/logo/866_Manantial_de_Adoracion_TV.png", Manantial de Adoración TV | US
+https://livemediacp.com:1936/8074/8074/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="821" tvg-name="Master Video Pro" tvg-logo="https://cdn.m3u.cl/logo/821_Master_Video_Pro.png", Master Video Pro | PR
+https://584097344c1f0.streamlock.net:443/222/stream/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="183" tvg-name="MCN Television" tvg-logo="https://cdn.m3u.cl/logo/183_MCN_Television.jpg", MCN Television | GT
+https://cp.sradiotv.com:1936/8026/8026/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1384" tvg-name="Metanoia TV" tvg-logo="https://cdn.m3u.cl/logo/1384_Metanoia_TV.png", Metanoia TV | CL
+https://live.mtna.tv/hls/mtna/mtna.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="823" tvg-name="Mision TV" tvg-logo="https://cdn.m3u.cl/logo/823_Mision_TV.jpg", Mision TV | HN
+https://5d597bfcee285.streamlock.net/cec/cec/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="928" tvg-name="MovieFE" tvg-logo="https://cdn.m3u.cl/logo/928_MovieFE.png", MovieFE | VE
+https://vcp.myplaytv.com/moviefe/moviefe/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1620" tvg-name="MovieFlix" tvg-logo="https://cdn.m3u.cl/logo/1620_MovieFlix.png", MovieFlix | AR
+https://183.giatvcdn.com/ssh101/ssh101/montegrandetv/chunks.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="197" tvg-name="Nacion TV Internacional" tvg-logo="https://cdn.m3u.cl/logo/197_Nacion_TV_Internacional.png", Nacion TV Internacional | US
+https://4k-server-mia.2cdn.eu/NacionTVINT/ngrp:myStream_all/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="855" tvg-name="Natanael TV" tvg-logo="https://cdn.m3u.cl/logo/855_Natanael_TV.png", Natanael TV | PA
+https://stmv1.voxhdnet.com/natanael040322/natanael040322/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="164" tvg-name="NCTV" tvg-logo="https://cdn.m3u.cl/logo/164_NCTV.png", NCTV | CL
+https://pantera1-100gb-cl-movistar.dps.live/nctv/nctv.smil/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1735" tvg-name="NG Channel" tvg-logo="https://cdn.m3u.cl/logo/1735_NG_Channel.png", NG Channel | CL
+https://vdochile.com:3222/live/ngchalive.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="165" tvg-name="Nuevo Tiempo" tvg-logo="https://cdn.m3u.cl/logo/165_Nuevo_Tiempo.png", Nuevo Tiempo | BR
+https://stream.live.novotempo.com/tv/smil:tvnuevotiempo.smil/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="862" tvg-name="Oasis TV" tvg-logo="https://cdn.m3u.cl/logo/862_Oasis_TV.png", Oasis TV | CO
+https://5e85d90130e77.streamlock.net/6020/6020/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1766" tvg-name="Plenitud Juvenil" tvg-logo="https://cdn.m3u.cl/logo/1766_Plenitud_Juvenil.png", Plenitud Juvenil | CL
+https://183.giatvcdn.com/giatvplayout7/giatv-209259/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1760" tvg-name="Plenitud TV" tvg-logo="https://cdn.m3u.cl/logo/1760_Plenitud_TV.png", Plenitud TV | CL
+https://183.giatvcdn.com/giatvplayout7/giatv-208727/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1789" tvg-name="Plenitud TV 2" tvg-logo="https://cdn.m3u.cl/logo/1789_Plenitud_TV_2.png", Plenitud TV 2 | CL
+https://183.giatvcdn.com/giatvplayout7/giatv-212033/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="166" tvg-name="Presencia Television" tvg-logo="https://cdn.m3u.cl/logo/166_Presencia_Television.png", Presencia Television | GT
+https://sm.redconnections.net:1936/presenciatv/presenciatv/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="826" tvg-name="Radio TV Cristo Viene" tvg-logo="https://cdn.m3u.cl/logo/826_Radio_TV_Cristo_Viene.jpg", Radio TV Cristo Viene | US
+https://584097344c1f0.streamlock.net:443/1599/stream/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="167" tvg-name="Radio Vida Curico" tvg-logo="https://cdn.m3u.cl/logo/167_Radio_Vida_Curico.png", Radio Vida Curico | CL
+https://v2.tustreaming.cl/radiovidacurico/rewind-999999.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="571" tvg-name="Rede Vida" tvg-logo="https://cdn.m3u.cl/logo/571_Rede_Vida.jpg", Rede Vida | BR
+https://cvd1.cds.ebtcvd.net/live-redevida/smil:redevida.smil/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="191" tvg-name="Renuevo TV" tvg-logo="https://cdn.m3u.cl/logo/191_Renuevo_TV.png", Renuevo TV | US
+https://5bff1bf18a887.streamlock.net/rtvla/rtvla/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="863" tvg-name="Restauracion TV Houston" tvg-logo="https://cdn.m3u.cl/logo/863_Restauracion_TV_Houston.png", Restauracion TV Houston | US
+https://2-fss-2.themediacdn.com/pl_138/amlst:200836-1357134/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="351" tvg-name="Restaurando Vidas TV" tvg-logo="https://cdn.m3u.cl/logo/351_Restaurando_Vidas_TV.png", Restaurando Vidas TV | CL
+https://v4.tustreaming.cl/restaurandovida/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="194" tvg-name="Rhema TV" tvg-logo="https://cdn.m3u.cl/logo/194_Rhema_TV.png", Rhema TV | GT
+http://ministerios-ebenezer.com:1935/live/RTV/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="180" tvg-name="RVida TV" tvg-logo="https://cdn.m3u.cl/logo/180_RVida_TV.png", RVida TV | DO
+https://ss2.domint.net:3206/rv_str/rvida/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="178" tvg-name="Salvacion TV" tvg-logo="https://cdn.m3u.cl/logo/178_Salvacion_TV.png", Salvacion TV | PR
+https://stream.eleden.com/livesalvatv/ngrp:livesalvatv_all/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1003" tvg-name="Sublime Gracia TV" tvg-logo="https://cdn.m3u.cl/logo/1003_Sublime_Gracia_TV.png", Sublime Gracia TV | AR
+https://5f700d5b2c46f.streamlock.net:443/sublime/sublime/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="198" tvg-name="TBN España" tvg-logo="https://cdn.m3u.cl/logo/198_TBN_Espana.png", TBN España | ES
+https://5e4e2e0bb2914.streamlock.net/live/ngrp:tbnlive_srt.stream_all/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="187" tvg-name="Tele Familia" tvg-logo="https://cdn.m3u.cl/logo/187_Tele_Familia.png", Tele Familia | CO
+https://stmv2.voxtvhd.com.br/telefamilia/telefamilia/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="169" tvg-name="Televida HD" tvg-logo="https://cdn.m3u.cl/logo/169_Televida_HD.png", Televida HD | CL
+https://tls-cl.cdnz.cl/televida/live/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="168" tvg-name="TNE" tvg-logo="https://cdn.m3u.cl/logo/168_TNE.png", TNE | CL
+https://v2.tustreaming.cl/tnetv/index.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="570" tvg-name="TV Aparecida" tvg-logo="https://cdn.m3u.cl/logo/570_TV_Aparecida.jpg", TV Aparecida | BR
+https://cdn.jmvstream.com/w/LVW-9716/LVW9716_HbtQtezcaw/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1483" tvg-name="TV Apostolos" tvg-logo="https://cdn.m3u.cl/logo/1483_TV_Apostolos.png", TV Apostolos | BR
+https://stmv3.voxtvhd.com.br/tvapostolo/tvapostolo/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="1714" tvg-name="Tv Catedral de la Florida" tvg-logo="https://cdn.m3u.cl/logo/1714_Tv_Catedral_de_la_Florida.png", Tv Catedral de la Florida | CL
+https://live20.bozztv.com/akamaissh101/ssh101/asjdksa/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="841" tvg-name="TV CRET" tvg-logo="https://cdn.m3u.cl/logo/841_TV_CRET.jpg", TV CRET | SV
+https://radiocret.net:8082/hls/tvcret.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="537" tvg-name="TV Evangelizar" tvg-logo="https://cdn.m3u.cl/logo/537_TV_Evangelizar.png", TV Evangelizar | BR
+https://5f593df7851db.streamlock.net/evangelizar/tv/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="181" tvg-name="TV Gracia" tvg-logo="https://cdn.m3u.cl/logo/181_TV_Gracia.png", TV Gracia | CO
+https://streamyes.alsolnet.com/tvgracia/live/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="566" tvg-name="TV Rede Gospel" tvg-logo="https://cdn.m3u.cl/logo/566_TV_Rede_Gospel.jpg", TV Rede Gospel | BR
+https://cdn.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="175" tvg-name="TV Unidos" tvg-logo="https://cdn.m3u.cl/logo/175_TV_Unidos.png", TV Unidos | SV
+https://tvunidos-hls.secdn.net/tvunidos-live/play/mp4:tvunidos/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="563" tvg-name="TV Universal" tvg-logo="https://cdn.m3u.cl/logo/563_TV_Universal.jpg", TV Universal | BR
+https://644398c.ha.azioncdn.net/primary/tvuniversal_480p.sdp/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="190" tvg-name="Urbancris TV" tvg-logo="https://cdn.m3u.cl/logo/190_Urbancris_TV.png", Urbancris TV | DO
+https://5790d294af2dc.streamlock.net:443/8160/8160/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="193" tvg-name="Urbancrist2 Worship" tvg-logo="https://cdn.m3u.cl/logo/193_Urbancrist2_Worship.png", Urbancrist2 Worship | DO
+https://5790d294af2dc.streamlock.net:443/8090/8090/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="867" tvg-name="Victoria TV Bakersfield" tvg-logo="https://cdn.m3u.cl/logo/867_Victoria_TV_Bakersfield.jpg", Victoria TV Bakersfield | US
+https://videohd.live:19360/8062/8062.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="843" tvg-name="Vida Television" tvg-logo="https://cdn.m3u.cl/logo/843_Vida_Television.png", Vida Television | US
+https://2-fss-2.streamhoster.com/pl_120/amlst:200226-1449024/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="195" tvg-name="Viva Cristo TV" tvg-logo="https://cdn.m3u.cl/logo/195_Viva_Cristo_TV.png", Viva Cristo TV | US
+http://ss6.domint.net:1946/vct_str/vctv/playlist.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="846" tvg-name="XTO TV" tvg-logo="https://cdn.m3u.cl/logo/846_XTO_TV.png", XTO TV | BO
+https://614013e273786.streamlock.net:443/XtoTv/XtoTv/playlist.m3u8?PlaylistM3UCL

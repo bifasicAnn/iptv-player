@@ -151,10 +151,19 @@
           </select>
         </div>
         <div class="card">
-          <label class="lbl">Ou cole sua própria URL .m3u</label>
+          <label class="lbl">Sua lista por URL (.m3u)</label>
           <input id="urlInputLists" type="url" placeholder="https://…/lista.m3u" spellcheck="false">
+          <input id="listName" type="text" class="inInline" placeholder="Nome da lista (ex.: Canais da família)" maxlength="40" autocomplete="off">
+          <div class="btnRow">
+            <button id="loadBtnLists" class="bigBtn half">Carregar</button>
+            <button id="loadBtnSave" class="bigBtn half alt">💾 Carregar e salvar</button>
+          </div>
         </div>
-        <button id="loadBtnLists" class="bigBtn">Carregar lista</button>
+
+        <div class="card">
+          <div class="sideHead"><h3><b>Minhas</b> listas salvas</h3><span class="countPill" id="savedCount">0</span></div>
+          <div id="savedList" class="savedList"></div>
+        </div>
       </div>
 
     </section>

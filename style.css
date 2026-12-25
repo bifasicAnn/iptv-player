@@ -414,6 +414,16 @@ body {
   border: 1px solid transparent;
 }
 .bigBtn.half.alt:hover { border-color: var(--coral); }
+.bigBtn.ghost {
+  background: var(--card2);
+  color: var(--coral);
+  box-shadow: none;
+  border: 1px solid var(--border);
+  margin-top: 8px;
+  padding: 12px;
+  font-size: 13px;
+}
+.bigBtn.ghost:hover { border-color: var(--coral); }
 
 .inInline {
   width: 100%;
